@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  Menu, X, Phone, Mail, MapPin, Facebook, Instagram, ChevronRight, 
-  Heart, BookOpen, Palette, GraduationCap, Star, CheckCircle2, 
+import {
+  Menu, X, Phone, Mail, MapPin, Facebook, Instagram, ChevronRight,
+  Heart, BookOpen, Palette, GraduationCap, Star, CheckCircle2,
   MessageSquare, Send, Calendar, ExternalLink, ArrowUp
 } from 'lucide-react';
 import { BUSINESS_INFO, NAV_LINKS, SERVICES, FAQS, EVENTS, TESTIMONIALS } from './constants';
@@ -24,12 +24,12 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           <div className="flex-shrink-0 flex items-center gap-2">
-            <div className="w-10 h-10 bg-brand-primary rounded-full flex items-center justify-center text-white font-display text-xl">I</div>
-            <span className={`font-bold text-lg sm:text-xl tracking-tight text-slate-900`}>
+            <div className="w-10 h-10 bg-brand-primary rounded-full flex items-center justify-center text-white font-display text-xl shrink-0">I</div>
+            <span className={`font-bold text-base sm:text-xl tracking-tight text-slate-900 line-clamp-1 sm:line-clamp-none`}>
               {BUSINESS_INFO.shortName}
             </span>
           </div>
-          
+
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center space-x-8">
             {NAV_LINKS.map((link) => (
@@ -53,7 +53,9 @@ const Navbar = () => {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-slate-900 hover:text-brand-primary p-2"
+              className="text-slate-900 hover:text-brand-primary p-2 transition-colors"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -112,10 +114,10 @@ const Footer = () => {
               {BUSINESS_INFO.tagline}. Over a decade of nurturing young minds in Gampaha with love and care.
             </p>
             <div className="flex gap-4 pt-2">
-              <a href={BUSINESS_INFO.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-brand-primary transition-colors">
+              <a href={BUSINESS_INFO.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-brand-primary transition-colors" aria-label="Facebook">
                 <Facebook size={20} />
               </a>
-              <a href={BUSINESS_INFO.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-brand-primary transition-colors">
+              <a href={BUSINESS_INFO.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-brand-primary transition-colors" aria-label="Instagram">
                 <Instagram size={20} />
               </a>
             </div>
@@ -177,7 +179,7 @@ const Footer = () => {
 
 const SectionHeading = ({ title, subtitle, centered = true, light = false }: { title: string, subtitle?: string, centered?: boolean, light?: boolean }) => (
   <div className={`mb-12 ${centered ? 'text-center' : ''}`}>
-    <motion.span 
+    <motion.span
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -185,7 +187,7 @@ const SectionHeading = ({ title, subtitle, centered = true, light = false }: { t
     >
       {subtitle}
     </motion.span>
-    <motion.h2 
+    <motion.h2
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -239,15 +241,15 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen font-sans selection:bg-brand-primary/30">
+    <div className="min-h-screen font-sans selection:bg-brand-primary/30 overflow-x-hidden">
       <Navbar />
 
       {/* Hero Section */}
       <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&q=80&w=2000" 
-            alt="Children playing" 
+          <img
+            src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&q=80&w=2000"
+            alt="Children playing"
             className="w-full h-full object-cover opacity-20"
             referrerPolicy="no-referrer"
           />
@@ -271,13 +273,13 @@ export default function App() {
                 Providing a safe, loving, and stimulating environment for early childhood growth in Gampaha for over 10 years.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <a 
+                <a
                   href={`tel:${BUSINESS_INFO.phoneRaw}`}
                   className="bg-brand-primary text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-brand-primary/20 hover:scale-105 transition-transform flex items-center justify-center gap-2"
                 >
                   <Phone size={20} /> Call Now
                 </a>
-                <a 
+                <a
                   href="#contact"
                   className="bg-white text-slate-900 border-2 border-slate-100 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-slate-50 transition-colors flex items-center justify-center gap-2"
                 >
@@ -293,17 +295,17 @@ export default function App() {
               className="relative"
             >
               <div className="relative z-10 rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white">
-                <img 
-                  src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&q=80&w=1000" 
-                  alt="Happy child learning" 
+                <img
+                  src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&q=80&w=1000"
+                  alt="Happy child learning"
                   className="w-full h-auto"
                   referrerPolicy="no-referrer"
                 />
               </div>
               <div className="absolute -top-10 -right-10 w-40 h-40 bg-brand-yellow rounded-full blur-3xl opacity-60 -z-10"></div>
               <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-brand-green rounded-full blur-3xl opacity-60 -z-10"></div>
-              
-              <motion.div 
+
+              <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ repeat: Infinity, duration: 4 }}
                 className="absolute top-10 -left-6 bg-white p-4 rounded-2xl shadow-xl z-20 flex items-center gap-3 border border-slate-50"
@@ -336,7 +338,7 @@ export default function App() {
               <p className="text-lg text-slate-600 mb-8 leading-relaxed">
                 At {BUSINESS_INFO.shortName}, we believe every child is unique and deserves a nurturing start. Our Montessori-inspired approach combines structured learning with joyful play, ensuring children develop emotionally, socially, and cognitively.
               </p>
-              
+
               <div className="space-y-6">
                 {[
                   { title: "Mission", desc: "To provide a safe, loving, and stimulating environment for early childhood growth." },
@@ -363,7 +365,7 @@ export default function App() {
       <section id="programs" className="py-24 bg-brand-blue/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading title="Our Specialized Programs" subtitle="Programs & Services" />
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {SERVICES.map((service, idx) => (
               <motion.div
@@ -379,7 +381,7 @@ export default function App() {
                   {service.description}
                 </p>
                 <div className="pt-4 border-t border-slate-50">
-                  <button 
+                  <button
                     onClick={() => setSelectedService(service)}
                     className="text-brand-primary font-bold text-sm flex items-center gap-1 cursor-pointer hover:gap-2 transition-all"
                   >
@@ -401,7 +403,7 @@ export default function App() {
 
             <div className="relative z-10">
               <SectionHeading title="Why Parents Trust Us" subtitle="Why Choose Us" light />
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-white">
                 {[
                   "Trusted local provider in Gampaha",
@@ -428,10 +430,10 @@ export default function App() {
       <section id="events" className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading title="Upcoming Events" subtitle="Events & Calendar" />
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {EVENTS.map((event, idx) => (
-              <motion.div 
+              <motion.div
                 key={idx}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -459,10 +461,10 @@ export default function App() {
       <section id="gallery" className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading title="Life at Indusarani" subtitle="Gallery" />
-          
+
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {galleryImages.map((img, idx) => (
-              <motion.div 
+              <motion.div
                 key={idx}
                 whileHover={{ scale: 1.02 }}
                 onClick={() => setSelectedImage(img.src)}
@@ -482,7 +484,7 @@ export default function App() {
       <section className="py-24 bg-brand-primary/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading title="What Our Parents Say" subtitle="Testimonials" />
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {TESTIMONIALS.map((t, idx) => (
               <div key={idx} className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 relative">
@@ -509,7 +511,7 @@ export default function App() {
       <section id="faq" className="py-24 bg-slate-50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading title="Frequently Asked Questions" subtitle="FAQ" />
-          
+
           <div className="space-y-4">
             {FAQS.map((faq, idx) => (
               <details key={idx} className="group bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
@@ -537,7 +539,7 @@ export default function App() {
               <p className="text-slate-600 mb-10">
                 Have questions about our programs or want to schedule a visit? We'd love to hear from you.
               </p>
-              
+
               <div className="space-y-8">
                 <div className="flex gap-6">
                   <div className="w-14 h-14 bg-brand-blue rounded-2xl flex items-center justify-center text-brand-primary shrink-0">
@@ -549,7 +551,7 @@ export default function App() {
                     <p className="text-xs text-slate-400 mt-1">Available 8AM - 5PM</p>
                   </div>
                 </div>
-                
+
                 <div className="flex gap-6">
                   <div className="w-14 h-14 bg-brand-yellow rounded-2xl flex items-center justify-center text-brand-accent shrink-0">
                     <Mail size={28} />
@@ -559,7 +561,7 @@ export default function App() {
                     <p className="text-slate-600 break-all">{BUSINESS_INFO.email}</p>
                   </div>
                 </div>
-                
+
                 <div className="flex gap-6">
                   <div className="w-14 h-14 bg-brand-green rounded-2xl flex items-center justify-center text-brand-secondary shrink-0">
                     <MapPin size={28} />
@@ -572,13 +574,13 @@ export default function App() {
               </div>
 
               <div className="mt-12 rounded-3xl overflow-hidden h-64 shadow-inner border border-slate-100">
-                <iframe 
-                  src={BUSINESS_INFO.googleMapsEmbed} 
-                  width="100%" 
-                  height="100%" 
-                  style={{ border: 0 }} 
-                  allowFullScreen 
-                  loading="lazy" 
+                <iframe
+                  src={BUSINESS_INFO.googleMapsEmbed}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 ></iframe>
               </div>
@@ -588,9 +590,9 @@ export default function App() {
               <h3 className="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-3">
                 <MessageSquare className="text-brand-primary" /> Send a Message
               </h3>
-              
+
               {formStatus === 'success' ? (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="bg-emerald-50 border border-emerald-100 p-8 rounded-2xl text-center"
@@ -600,7 +602,7 @@ export default function App() {
                   </div>
                   <h4 className="text-xl font-bold text-emerald-900 mb-2">Message Sent!</h4>
                   <p className="text-emerald-700">Thank you for reaching out. We'll get back to you shortly.</p>
-                  <button 
+                  <button
                     onClick={() => setFormStatus('idle')}
                     className="mt-6 text-emerald-600 font-bold hover:underline"
                   >
@@ -627,10 +629,10 @@ export default function App() {
                     <label className="text-sm font-bold text-slate-700 ml-1">Your Message</label>
                     <textarea required rows={4} placeholder="Tell us about your requirements..." className="w-full px-6 py-4 rounded-2xl bg-white border border-slate-200 focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10 outline-none transition-all resize-none"></textarea>
                   </div>
-                  
-                  <button 
+
+                  <button
                     disabled={formStatus === 'sending'}
-                    type="submit" 
+                    type="submit"
                     className="w-full bg-brand-primary text-white py-5 rounded-2xl font-bold text-lg shadow-xl shadow-brand-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-70"
                   >
                     {formStatus === 'sending' ? 'Sending...' : <><Send size={20} /> Send Inquiry</>}
@@ -648,21 +650,21 @@ export default function App() {
       <AnimatePresence>
         {/* Service Details Modal */}
         {selectedService && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
             onClick={() => setSelectedService(null)}
           >
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.9, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 20 }}
               className="bg-white rounded-[2.5rem] p-8 md:p-12 max-w-2xl w-full shadow-2xl relative"
               onClick={e => e.stopPropagation()}
             >
-              <button 
+              <button
                 onClick={() => setSelectedService(null)}
                 className="absolute top-6 right-6 p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors"
               >
@@ -676,13 +678,13 @@ export default function App() {
                 {selectedService.details}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <a 
+                <a
                   href={`tel:${BUSINESS_INFO.phoneRaw}`}
                   className="bg-brand-primary text-white px-8 py-4 rounded-2xl font-bold text-center shadow-lg shadow-brand-primary/20"
                 >
                   Inquire Now
                 </a>
-                <button 
+                <button
                   onClick={() => setSelectedService(null)}
                   className="bg-slate-100 text-slate-700 px-8 py-4 rounded-2xl font-bold text-center"
                 >
@@ -695,43 +697,43 @@ export default function App() {
 
         {/* Image Lightbox */}
         {selectedImage && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
             onClick={() => setSelectedImage(null)}
           >
-            <button 
+            <button
               onClick={() => setSelectedImage(null)}
               className="absolute top-6 right-6 p-3 text-white hover:text-brand-primary transition-colors z-10"
             >
               <X size={32} />
             </button>
-            <motion.img 
+            <motion.img
               initial={{ scale: 0.8 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.8 }}
-              src={selectedImage} 
-              alt="Gallery Preview" 
+              src={selectedImage}
+              alt="Gallery Preview"
               className="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain"
               referrerPolicy="no-referrer"
             />
           </motion.div>
         )}
       </AnimatePresence>
-      
+
       {/* Floating Buttons */}
       <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-4">
         {showBackToTop && (
-          <button 
+          <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="w-14 h-14 bg-white text-brand-primary rounded-full shadow-xl flex items-center justify-center hover:bg-brand-primary hover:text-white transition-all border border-slate-100"
           >
             <ArrowUp size={24} />
           </button>
         )}
-        <a 
+        <a
           href={`https://wa.me/${BUSINESS_INFO.phoneRaw.replace('+', '')}`}
           target="_blank"
           rel="noopener noreferrer"
