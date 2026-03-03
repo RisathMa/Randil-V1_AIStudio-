@@ -1,0 +1,7 @@
+{
+  "name": "Indusarani Montessori House & Daycare Center",
+  "description": "A trusted early childhood care and preschool center in Gampaha, Sri Lanka, providing a safe, nurturing, and structured environment for children to learn, play, and grow.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
